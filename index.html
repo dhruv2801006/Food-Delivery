@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crave | Modern Food Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Boxicons for Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Overlay for cart sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValue">₹0</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkoutBtn">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Crave<span>.</span></a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#popular">Popular</a>
+                <a href="#menu">Menu</a>
+                <a href="#offers">Offers</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search food...">
+                    <i class='bx bx-search'></i>
+                </div>
+                <button class="cart-btn" id="openCart">
+                    <i class='bx bx-shopping-bag'></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content form-animation">
+                <h1>Delicious Food<br>Delivered To<br><span class="highlight">Your Door</span></h1>
+                <p>Experience the best and fastest food delivery service in town. Fresh, hot, and tasty food delivered right to your doorstep.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-primary btn-3d">Order Now</a>
+                    <a href="#popular" class="btn btn-outline">Explore Menu</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>5k+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100+</h3>
+                        <p>Restaurants</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Delivery</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-images">
+                <div class="main-image-container">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop" alt="Delicious Food" class="main-img">
+                    
+                    <!-- Floating Elements -->
+                    <div class="floating-food float-1">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=300&auto=format&fit=crop" alt="Burger">
+                        <div class="float-tag">
+                            <i class='bx bxs-star'></i> 4.9
+                        </div>
+                    </div>
+                    
+                    <div class="floating-food float-2">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=300&auto=format&fit=crop" alt="Pizza">
+                        <div class="float-tag">
+                            <i class='bx bxs-time-five'></i> 30 min
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Foods Section -->
+    <section class="popular section-padding" id="popular">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our <span class="highlight">Popular</span> Foods</h2>
+                <p>Taste the most delicious and highly rated dishes from our top chefs.</p>
+            </div>
+            
+            <div class="product-grid" id="popularGrid">
+                <!-- Product Card 1 -->
+                <div class="product-card 3d-card" data-id="1">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Margherita Pizza">
+                        <span class="badge">Popular</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="rating"><i class='bx bxs-star'></i> 4.8 (120 reviews)</div>
+                        <h3 class="food-name">Classic Margherita Pizza</h3>
+                        <div class="card-footer">
+                            <span class="price">₹999</span>
+                            <button class="add-to-cart-btn"><i class='bx bx-cart-add'></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card 3d-card" data-id="2">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600&auto=format&fit=crop" alt="Beef Burger">
+                    </div>
+                    <div class="card-content">
+                        <div class="rating"><i class='bx bxs-star'></i> 4.9 (200 reviews)</div>
+                        <h3 class="food-name">Double Beef Burger</h3>
+                        <div class="card-footer">
+                            <span class="price">₹699</span>
+                            <button class="add-to-cart-btn"><i class='bx bx-cart-add'></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card 3d-card" data-id="3">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600&auto=format&fit=crop" alt="Sushi Roll">
+                    </div>
+                    <div class="card-content">
+                        <div class="rating"><i class='bx bxs-star'></i> 4.7 (95 reviews)</div>
+                        <h3 class="food-name">Premium Sushi Roll Set</h3>
+                        <div class="card-footer">
+                            <span class="price">₹1499</span>
+                            <button class="add-to-cart-btn"><i class='bx bx-cart-add'></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card 3d-card" data-id="4">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=600&auto=format&fit=crop" alt="Spicy Pasta">
+                    </div>
+                    <div class="card-content">
+                        <div class="rating"><i class='bx bxs-star'></i> 4.6 (150 reviews)</div>
+                        <h3 class="food-name">Spicy Basil Pasta</h3>
+                        <div class="card-footer">
+                            <span class="price">₹1099</span>
+                            <button class="add-to-cart-btn"><i class='bx bx-cart-add'></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu section-padding bg-light" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Our <span class="highlight">Menu</span></h2>
+                <p>Choose from a wide variety of delicious categories.</p>
+            </div>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pizza">Pizza</button>
+                <button class="filter-btn" data-filter="burger">Burgers</button>
+                <button class="filter-btn" data-filter="dessert">Desserts</button>
+                <button class="filter-btn" data-filter="drink">Drinks</button>
+            </div>
+            
+            <div class="product-grid" id="menuGrid">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="offers section-padding" id="offers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Special <span class="highlight">Offers</span></h2>
+                <p>Grab the best deals before they disappear!</p>
+            </div>
+            
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1525648199074-cee30ba79a4a?q=80&w=600&auto=format&fit=crop" alt="Offer 1" class="offer-bg">
+                    <div class="offer-content">
+                        <h3>50% OFF</h3>
+                        <p>On all weekend orders</p>
+                        <a href="#menu" class="btn btn-primary">Order Now</a>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=600&auto=format&fit=crop" alt="Offer 2" class="offer-bg">
+                    <div class="offer-content">
+                        <h3>Free Delivery</h3>
+                        <p>For orders above ₹999</p>
+                        <a href="#menu" class="btn btn-primary">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section-padding bg-light" id="about">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1526367790999-0150786686a2?q=80&w=800&auto=format&fit=crop" alt="Delivery Service" class="main-about-img">
+                <div class="experience-badge">
+                    <h2>10+</h2>
+                    <p>Years of Experience</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Why we are the <span class="highlight">best</span> in town?</h2>
+                <p>We provide the fastest food delivery service. Our mission is to deliver fresh, hot, and tasty food from your favorite restaurants right to your doorstep within minutes.</p>
+                
+                <ul class="about-features">
+                    <li><i class='bx bx-check-circle'></i> <p><strong>Fast Delivery:</strong> Under 30 minutes guaranteed.</p></li>
+                    <li><i class='bx bx-check-circle'></i> <p><strong>Fresh Food:</strong> Partnered with top quality restaurants.</p></li>
+                    <li><i class='bx bx-check-circle'></i> <p><strong>Secure Payments:</strong> Multiple safe payment options.</p></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section-padding" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our <span class="highlight">Customers</span> Say</h2>
+                <p>Read the reviews from our happy customers.</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="quote"><i class='bx bxs-quote-left'></i></div>
+                    <p>"The food arrived steaming hot and exactly on time. The quality is simply outstanding! Highly recommended."</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="User 1">
+                        <div>
+                            <h4>Emily Roberts</h4>
+                            <div class="rating"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="quote"><i class='bx bxs-quote-left'></i></div>
+                    <p>"Best food delivery app I have ever used. The interface is clean, and the variety of restaurants is huge."</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop" alt="User 2">
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <div class="rating"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bx-star-half'></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card hidden-mobile">
+                    <div class="quote"><i class='bx bxs-quote-left'></i></div>
+                    <p>"Amazing discounts on weekends. I save a lot while treating myself to my favorite dishes. Love it!"</p>
+                    <div class="user-info">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="User 3">
+                        <div>
+                            <h4>Sarah Jenkins</h4>
+                            <div class="rating"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section-padding bg-light" id="contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>Get In <span class="highlight">Touch</span></h2>
+                <p>Have some questions or feedback? Feel free to write to us. We will get back to you as soon as possible.</p>
+                
+                <div class="info-item">
+                    <i class='bx bx-map'></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>123 Food Street, Culinary City, 45678</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class='bx bx-phone'></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+1 234 567 8900</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class='bx bx-envelope'></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@crave.site</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="input-group">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">Your Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">Your Email</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" rows="5" required placeholder=" "></textarea>
+                    <label for="message">Your Message</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo footer-logo">Crave<span>.</span></a>
+                <p>Delivering happiness right to your doorstep. Fresh, fast, and reliable food delivery service for everyone.</p>
+                <div class="social-links">
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-linkedin'></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Our Menu</h3>
+                <ul>
+                    <li><a href="#menu">Pizza</a></li>
+                    <li><a href="#menu">Burgers</a></li>
+                    <li><a href="#menu">Desserts</a></li>
+                    <li><a href="#menu">Drinks</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get special offers and updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit"><i class='bx bx-paper-plane'></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom border-top">
+            <div class="container">
+                <p>&copy; 2026 Crave. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class='bx bx-check'></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Your delicious food is being prepared and will be delivered soon.</p>
+            <button class="btn btn-primary btn-full" id="closeSuccessModal">Continue</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Add to Cart -->
+    <div id="toast" class="toast">Item added to cart!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
